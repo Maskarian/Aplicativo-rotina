@@ -192,7 +192,7 @@ input,select{background:#0e1511;border:1px solid var(--line);border-radius:10px;
   <h2 class="sect">Suas missões</h2>
   <div class="ed" id="ed"></div>
   <div class="btns"><button class="btn" id="add">+ Nova missão</button><button class="btn ghost" id="reset">Restaurar padrão</button></div>
-  <p class="note">“Úteis” aparece de segunda a sexta; “Todos” aparece todo dia. Alterações salvam sozinhas.</p>
+  <p class="note">“Úteis” aparece de segunda a sexta; “Fim de semana”, sábado e domingo; “Todos”, todo dia. Alterações salvam sozinhas.</p>
   <h2 class="sect">Cópia de segurança</h2>
   <div class="btns" style="margin-top:0"><button class="btn ghost" id="exp">Copiar progresso</button><button class="btn ghost" id="imp">Colar progresso</button><button class="btn ghost" id="wipe">Zerar progresso</button></div>
   <p class="note">Escudos: a cada 7 dias válidos você ganha um Escudo da Névoa (máx. 2). Se faltar um único dia, ele é usado sozinho e a sequência não quebra.</p>
@@ -214,7 +214,7 @@ input,select{background:#0e1511;border:1px solid var(--line);border-radius:10px;
 const ATTR={ale:'Alegria',lea:'Lealdade',aut:'Autonomia',nat:'Afinidade com a natureza',emo:'Controle emocional',fur:'Fúria contida'};
 const DEF=[
  {id:'acordar',t:'Acordar no horário',h:'',a:'aut',xp:15,d:'t'},
- {id:'academia',t:'Academia',h:'',a:'fur',xp:30,d:'t'},
+ {id:'academia',t:'Academia',h:'',a:'fur',xp:30,d:'u'},
  {id:'suple',t:'Tomar o suplemento',h:'',a:'aut',xp:10,d:'t'},
  {id:'agua',t:'Beber 2 L de água',h:'',a:'nat',xp:15,d:'t'},
  {id:'paineis',t:'Verificar os painéis do dia',h:'07:30',a:'lea',xp:20,d:'u'},
@@ -225,7 +225,11 @@ const DEF=[
  {id:'pend',t:'Pendências e dia a dia',h:'13:30',a:'aut',xp:20,d:'u'},
  {id:'silencio',t:'10 min de silêncio ou respiração',h:'',a:'emo',xp:15,d:'t'},
  {id:'natureza',t:'Tempo ao ar livre',h:'',a:'nat',xp:10,d:'t'},
- {id:'dividir',t:'Dividir algo com alguém de confiança',h:'',a:'ale',xp:25,d:'t',w:1}
+ {id:'dividir',t:'Dividir algo com alguém de confiança',h:'',a:'ale',xp:25,d:'t',w:1},
+ {id:'caru',t:'Tempo de qualidade com Caru',h:'',a:'ale',xp:25,d:'f'},
+ {id:'casa',t:'Ajudar nas tarefas de casa',h:'',a:'lea',xp:20,d:'f'},
+ {id:'leitura',t:'Leitura',h:'',a:'emo',xp:15,d:'f'},
+ {id:'projetos',t:'Avançar projetos no Claude',h:'',a:'aut',xp:20,d:'f'}
 ];
 const RANKS=[[1,'Gota'],[2,'Nascente'],[3,'Riacho'],[5,'Correnteza'],[7,'Cachoeira'],[10,'Rio Profundo'],[14,'Guardião das Águas'],[18,'Tempestade Contida'],[25,'Deus das Águas Silenciosas']];
 const POW=[
@@ -243,12 +247,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
 const today=()=>iso(new Date());
-const fresh=()=>({tasks:DEF.map(t=>({...t})),log:{},bonus:{},notes:{},prot:{}});
-const norm=o=>{for(const k of ['log','bonus','notes','prot'])if(!o[k]||typeof o[k]!=='object')o[k]={};return o};
+const fresh=()=>({v:2,tasks:DEF.map(t=>({...t})),log:{},bonus:{},notes:{},prot:{}});
+const norm=o=>{for(const k of ['log','bonus','notes','prot'])if(!o[k]||typeof o[k]!=='object')o[k]={};
+ if(!(o.v>=2)){const a=o.tasks.find(t=>t.id==='academia');if(a&&a.d==='t')a.d='u';
+  for(const t of DEF)if(t.d==='f'&&!o.tasks.some(x=>x.id===t.id))o.tasks.push({...t});o.v=2}
+ return o};
 let S=fresh(),view=today(),ref=null,saving=false,again=false,timer=null;
 
 function forDay(day){const wd=new Date(day+'T12:00').getDay();const util=wd>0&&wd<6;
- return S.tasks.filter(t=>t.d==='t'||util).sort((a,b)=>(a.h||'99')<(b.h||'99')?-1:(a.h||'99')>(b.h||'99')?1:0)}
+ return S.tasks.filter(t=>t.d==='t'||(t.d==='u'?util:!util)).sort((a,b)=>(a.h||'99')<(b.h||'99')?-1:(a.h||'99')>(b.h||'99')?1:0)}
 function challenge(day){const l=forDay(day);if(!l.length)return null;let h=7;for(const c of day)h=(h*31+c.charCodeAt(0))%1000003;return l[h%l.length].id}
 function dayXP(d){let x=0;for(const k in S.log[d]||{})x+=S.log[d][k].xp;return x+(S.bonus[d]?BONUS:0)+(S.notes[d]?NOTEXP:0)}
 function total(){const ds=new Set([...Object.keys(S.log),...Object.keys(S.bonus),...Object.keys(S.notes)]);let x=0;for(const d of ds)x+=dayXP(d);return x}
@@ -331,7 +338,7 @@ function renderEdit(){
   <div class="row"><input data-f="h" id="h-${i}" type="time" value="${esc(x.h)}" aria-label="Horário">
   <select data-f="a" id="a-${i}" aria-label="Atributo">${opt(ATTR,x.a)}</select>
   <select data-f="xp" id="x-${i}" aria-label="XP">${opt({10:'10 XP',15:'15 XP',20:'20 XP',25:'25 XP',30:'30 XP',50:'50 XP'},x.xp)}</select>
-  <select data-f="d" id="d-${i}" aria-label="Dias">${opt({t:'Todos',u:'Úteis'},x.d)}</select></div></div>`).join('');
+  <select data-f="d" id="d-${i}" aria-label="Dias">${opt({t:'Todos',u:'Úteis',f:'Fim de semana'},x.d)}</select></div></div>`).join('');
 }
 
 function snapshot(){return{n:lvl(total()).n,b:best(),a:new Set(achievements().filter(a=>a.on).map(a=>a.n))}}
@@ -394,14 +401,14 @@ $('modal').addEventListener('click',e=>{const id=e.target.id;
  else if(id==='mok'||id==='modal'){confirmAct=null;$('modal').hidden=true}});
 addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').hidden=true});
 
-try{const l=JSON.parse(localStorage.getItem(KEY)||'null');if(ok(l))S=norm(l)}catch(e){}
+try{const l=JSON.parse(localStorage.getItem(KEY)||'null');if(ok(l)){const m=!(l.v>=2);S=norm(l);if(m)save()}}catch(e){}
 autoShield();render();$('sync').textContent='Salvo neste aparelho.';
 (async()=>{try{
  const db=await claude.use('db'),u=await claude.use('user');const id=u&&await u.id();
  if(!db||!id){$('sync').textContent='Salvo neste aparelho.';return}
  ref=db.doc('data/users/'+id+'/heroi');
  const snap=await ref.get();
- if(snap.exists&&ok(snap.data())){S=norm(JSON.parse(JSON.stringify(snap.data())));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}autoShield();render();$('sync').textContent='Progresso sincronizado.'}
+ if(snap.exists&&ok(snap.data())){S=norm(JSON.parse(JSON.stringify(snap.data())));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}autoShield();render();$('sync').textContent='Progresso sincronizado.';if(!(snap.data().v>=2))save()}
  else{await push()}
 }catch(e){ref=null;$('sync').textContent='Salvo neste aparelho.'}})();
 setInterval(()=>{const t=today();if(view>t)view=t;if(document.activeElement!==$('note'))render()},60000);
