@@ -284,7 +284,6 @@ const DEF=[
  {id:'almoco',t:'Almoço com calma',h:'11:30',a:'ale',xp:10,d:'u'},
  {id:'pend',t:'Pendências e dia a dia',h:'13:30',a:'aut',xp:20,d:'u'},
  {id:'silencio',t:'Alongamento e 10 min de silêncio',h:'',a:'emo',xp:15,d:'t'},
- {id:'especial',t:'Confirmar algo a alguém especial',h:'',a:'lea',xp:15,d:'t'},
  {id:'natureza',t:'Tempo ao ar livre',h:'',a:'nat',xp:10,d:'t'},
  {id:'dividir',t:'Dividir algo com alguém de confiança',h:'',a:'ale',xp:25,d:'t',w:1},
  {id:'caru',t:'Tempo de qualidade com Caru',h:'',a:'ale',xp:25,d:'f'},
@@ -296,7 +295,7 @@ const GOALS=[
  {id:'g-acad',p:'w',t:'Ir à academia',n:4,task:'academia'},
  {id:'g-acordar',p:'w',t:'Acordar no horário',n:3,task:'acordar'},
  {id:'g-along',p:'w',t:'Alongamento e silêncio',n:5,task:'silencio'},
- {id:'g-esp',p:'w',t:'Confirmar algo a alguém especial',n:3,task:'especial'},
+ {id:'g-esp',p:'w',t:'Dividir algo com alguém de confiança',n:3,task:'dividir'},
  {id:'g-pag',p:'m',t:'Ler',n:200,u:'páginas'},
  {id:'g-est',p:'m',t:'Estudar',n:6,u:'sessões'},
  {id:'g-cl',p:'m',t:'Trabalhar no Claude',n:4,u:'horas'}
@@ -328,13 +327,14 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
 const today=()=>iso(new Date());
 const cp=a=>a.map(x=>({...x}));
-const fresh=()=>({v:3,tasks:cp(DEF),log:{},bonus:{},notes:{},prot:{},goals:cp(GOALS),shop:cp(SHOP),spent:[],qty:{},bought:0});
+const fresh=()=>({v:4,tasks:cp(DEF),log:{},bonus:{},notes:{},prot:{},goals:cp(GOALS),shop:cp(SHOP),spent:[],qty:{},bought:0});
 const norm=o=>{for(const k of ['log','bonus','notes','prot'])if(!o[k]||typeof o[k]!=='object')o[k]={};
  if(!(o.v>=2)){const a=o.tasks.find(t=>t.id==='academia');if(a&&a.d==='t')a.d='u';
   for(const t of DEF)if(t.d==='f'&&!o.tasks.some(x=>x.id===t.id))o.tasks.push({...t});o.v=2}
  if(!(o.v>=3)){const si=o.tasks.find(t=>t.id==='silencio');if(si&&si.t==='10 min de silêncio ou respiração')si.t='Alongamento e 10 min de silêncio';
-  if(!o.tasks.some(t=>t.id==='especial'))o.tasks.push({...DEF.find(t=>t.id==='especial')});
   if(!Array.isArray(o.goals))o.goals=cp(GOALS);if(!Array.isArray(o.shop))o.shop=cp(SHOP);o.v=3}
+ if(!(o.v>=4)){o.tasks=o.tasks.filter(t=>t.id!=='especial');
+  for(const g of o.goals||[])if(g.task==='especial'){g.task='dividir';if(g.t==='Confirmar algo a alguém especial')g.t='Dividir algo com alguém de confiança'}o.v=4}
  if(!Array.isArray(o.goals))o.goals=[];if(!Array.isArray(o.shop))o.shop=[];if(!Array.isArray(o.spent))o.spent=[];
  if(!o.qty||typeof o.qty!=='object')o.qty={};o.bought=+o.bought||0;
  return o};
@@ -561,14 +561,14 @@ $('ged').addEventListener('click',e=>{const b=e.target.closest('[data-gdel]');if
 $('addw').onclick=()=>{S.goals.push({id:'g'+Date.now().toString(36),p:'w',t:'Nova meta semanal',n:3,task:(S.tasks[0]||{}).id});save();render()};
 $('addm').onclick=()=>{S.goals.push({id:'g'+Date.now().toString(36),p:'m',t:'Nova meta mensal',n:10,u:'vezes'});save();render()};
 
-try{const l=JSON.parse(localStorage.getItem(KEY)||'null');if(ok(l)){const m=!(l.v>=3);S=norm(l);if(m)save()}}catch(e){}
+try{const l=JSON.parse(localStorage.getItem(KEY)||'null');if(ok(l)){const m=!(l.v>=4);S=norm(l);if(m)save()}}catch(e){}
 autoShield();render();$('sync').textContent='Salvo neste aparelho.';
 (async()=>{try{
  const db=await claude.use('db'),u=await claude.use('user');const id=u&&await u.id();
  if(!db||!id){$('sync').textContent='Salvo neste aparelho.';return}
  ref=db.doc('data/users/'+id+'/heroi');
  const snap=await ref.get();
- if(snap.exists&&ok(snap.data())){S=norm(JSON.parse(JSON.stringify(snap.data())));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}autoShield();render();$('sync').textContent='Progresso sincronizado.';if(!(snap.data().v>=3))save()}
+ if(snap.exists&&ok(snap.data())){S=norm(JSON.parse(JSON.stringify(snap.data())));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}autoShield();render();$('sync').textContent='Progresso sincronizado.';if(!(snap.data().v>=4))save()}
  else{await push()}
 }catch(e){ref=null;$('sync').textContent='Salvo neste aparelho.'}})();
 setInterval(()=>{const t=today();if(view>t)view=t;if(document.activeElement!==$('note'))render()},60000);
