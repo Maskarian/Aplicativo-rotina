@@ -28,7 +28,23 @@ img{max-width:100%}
 .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d131080 0,transparent 22%,transparent 70%,#0d1310ee)}
 .lvbadge{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:1;font:700 15px Cinzel,serif;background:#0d1310;border:1px solid var(--blue2);color:var(--blue);padding:3px 12px;border-radius:99px;white-space:nowrap;box-shadow:0 0 14px #6cc4f055}
 .hero h1{font-size:clamp(24px,6vw,34px);text-wrap:balance}
-.rank{color:var(--blue);font:500 17px Cinzel,serif;margin:6px 0 10px}
+.rank{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font:500 17px Cinzel,serif;margin:2px 0 6px;background:none;border:0;padding:6px 0;min-height:44px;text-align:left}
+.rank small{font:500 13px "Alegreya Sans",sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.rank:hover small{color:var(--blue);border-color:var(--blue2)}
+.lad{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lad li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.lad .mk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 14px Cinzel,serif;border:1px solid var(--line);color:var(--mute);background:#0e1511}
+.lad li.ok .mk{border-color:var(--blue2);color:var(--blue)}
+.lad li.cur{border-color:var(--blue);background:#132530;box-shadow:0 0 16px #6cc4f022}
+.lad li.cur .mk{background:var(--blue);color:#06131b;border-color:var(--blue)}
+.lad li.lock{opacity:.6}
+.lad b{display:block}
+.lad small{display:block;font-size:14px;color:var(--mute)}
+.lad .rt{text-align:right;font-size:14px;color:var(--mute);white-space:nowrap}
+.lad .rt b{display:inline;color:#f0d98f;font-weight:700}
+.sect{scroll-margin-top:14px}
+.lad li.cur .rt{color:var(--blue)}
+.lnk{background:none;border:0;color:var(--blue);padding:8px 0;min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .xpbar{height:14px;border-radius:99px;background:#0a0f0c;border:1px solid var(--line);overflow:hidden}
 .xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue2),var(--blue));box-shadow:0 0 12px var(--blue);transition:width .6s}
 .xpt{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
@@ -201,7 +217,7 @@ details.more summary{cursor:pointer;color:var(--blue);min-height:44px;display:fl
   <div>
    <p class="motto">O silêncio que anuncia a tempestade.</p>
    <h1>Deus das Águas Silenciosas</h1>
-   <div class="rank" id="rank">Gota</div>
+   <button class="rank" id="rankb" aria-label="Ver todos os títulos"><span id="rank">Gota</span><small>ver títulos</small></button>
    <div class="xpbar"><i id="xpi"></i></div>
    <div class="xpt"><span id="xpc">0 / 100 XP</span><span id="xpn">próximo nível</span></div>
    <div class="chips"><span class="chip">Sequência <b id="stk">0</b> <span id="stkw">dias</span></span><span class="chip">Escudos <b id="shd">0</b></span><span class="chip">XP total <b id="tot">0</b></span><span class="chip"><svg><use href="#i-coin"/></svg> <b id="coins">0</b> moedas</span></div>
@@ -248,11 +264,16 @@ details.more summary{cursor:pointer;color:var(--blue);min-height:44px;display:fl
 
  <section id="v-attr" hidden>
   <h2 class="sect">Companheiro</h2>
-  <div class="wolf"><img src="lobo.jpg" alt="Lobo guardião de olhos azuis"><div><h3>Lobo guardião</h3><div class="st" id="wst">Observa de longe</div><div class="bar b"><i id="wbar"></i></div><p id="wtx"></p><span class="wb" id="wbon"></span></div></div>
+  <div class="wolf"><img src="lobo.jpg" alt="Lobo guardião de olhos azuis"><div><h3>Lobo guardião</h3><div class="st" id="wst">Observa de longe</div><div class="bar b"><i id="wbar"></i></div><p id="wtx"></p><span class="wb" id="wbon"></span><br><button class="lnk" id="tostg">Ver todos os estágios e bônus</button></div></div>
+  <h2 class="sect" id="estagios">Estágios do lobo</h2>
+  <ul class="lad" id="wlad"></ul>
+  <p class="note">O vínculo depende dos dias seguidos com pelo menos 60% das missões. O bônus vale para as moedas de cada missão diária marcada. Se a sequência quebrar, o lobo volta a ficar distante.</p>
   <h2 class="sect">Maré das últimas 12 semanas</h2>
   <div class="stats" id="stats"></div>
   <div class="tide"><div class="tg" id="tide"></div>
    <div class="tleg"><span>Menos <i style="background:#0a0f0c;border:1px solid #1e2a23"></i><i style="background:#1d4a63"></i><i style="background:#3a8fbf"></i><i style="background:#6cc4f0"></i> Mais</span><span><i style="background:#16324a;border:1px solid #2c5a73"></i> Protegido por escudo</span></div></div>
+  <h2 class="sect" id="titulos">Caminho dos títulos</h2>
+  <ul class="lad" id="rlad"></ul>
   <h2 class="sect">Atributos divinos</h2>
   <div class="attrs grid2" id="attrs"></div>
   <h2 class="sect">Poderes</h2>
@@ -414,6 +435,15 @@ function achievements(){const c=counts(),b=best(),T=total(),ax=attrXP(),minA=Mat
 function fullP(p){const gs=S.goals.filter(g=>g.p===p);if(!gs.length)return 0;const m={};for(const x of gdone())if(x.g.p===p)m[x.k]=(m[x.k]||0)+1;return Object.values(m).filter(v=>v>=gs.length).length}
 const fmt=v=>String(v).replace('.',',');
 const range=k=>{const a=new Date(k+'T12:00'),b=new Date(addDays(k,6)+'T12:00');return a.getDate()+(a.getMonth()!==b.getMonth()?' de '+a.toLocaleDateString('pt-BR',{month:'long'}):'')+' a '+b.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})};
+const xpAt=n=>{let x=0;for(let k=1;k<n;k++)x+=100+50*(k-1);return x};
+function renderLadders(T,n,stk,wi){
+ const ri=RANKS.reduce((a,r,i)=>n>=r[0]?i:a,0);
+ $('rlad').innerHTML=RANKS.map(([l,t],i)=>{const st=i===ri?'cur':i<ri?'ok':'lock',need=xpAt(l)-T;
+  return `<li class="${st}"><span class="mk">${l}</span><div><b>${t}</b><small>Nível ${l}${RANKS[i+1]?(RANKS[i+1][0]-1>l?' a '+(RANKS[i+1][0]-1):''):' em diante'} · a partir de ${xpAt(l).toLocaleString('pt-BR')} XP</small></div>
+  <span class="rt">${st==='cur'?'Atual':st==='ok'?'Conquistado':'faltam <b>'+need.toLocaleString('pt-BR')+'</b> XP'}</span></li>`}).join('');
+ $('wlad').innerHTML=WOLF.map(([d,t,tx],i)=>{const st=i===wi?'cur':i<wi?'ok':'lock',left=d-stk;
+  return `<li class="${st}"><span class="mk">${d}</span><div><b>${t}</b><small>${d?d+(d>1?' dias seguidos':' dia seguido'):'Sem sequência'} · ${tx}</small></div>
+  <span class="rt"><b>${WB[i]?'+'+WB[i]+'%':'0%'}</b><br>${st==='cur'?'Atual':st==='ok'?'Alcançado':'faltam '+left+(left>1?' dias':' dia')}</span></li>`}).join('')}
 function renderExtra(){const X=S.extra[view]||[];
  $('xlist').innerHTML=X.map((x,i)=>`<li class="q x${x.d?' done':''}"><button class="tick" data-x="${i}" aria-pressed="${!!x.d}" aria-label="Concluir ${esc(x.t)}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#06131b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  <div><div class="qt">${esc(x.t)}</div><div class="qm"><span>Missão extra</span></div></div><span class="xp">+${+x.xp}<s>${coinOf(x.xp)} moedas</s></span><button class="xdel" data-xd="${i}" aria-label="Remover ${esc(x.t)}">×</button></li>`).join('')}
@@ -486,7 +516,7 @@ $('dprog').style.width=(list.length?nd/list.length*100:0)+'%';
  const wi=wstage(stk),nx=WOLF[wi+1];
  $('wst').textContent=WOLF[wi][1];$('wtx').textContent=WOLF[wi][2]+(nx?' Próximo vínculo com '+nx[0]+' dias seguidos.':'');
  $('wbon').textContent=WB[wi]?'Bônus do vínculo: +'+WB[wi]+'% de moedas em cada missão'+(nx?' (próximo: +'+WB[wi+1]+'%)':''):'Com 1 dia seguido o lobo começa a dar +'+WB[1]+'% de moedas em cada missão.';
- renderExtra();
+ renderExtra();renderLadders(T,L.n,stk,wi);
  $('wbar').style.width=(nx?(stk-WOLF[wi][0])/(nx[0]-WOLF[wi][0])*100:100)+'%';
  // stats + tide
  const days=[];for(let d=addDays(t,-83);d<=t;d=addDays(d,1))days.push(d);
@@ -562,9 +592,12 @@ $('prev').onclick=()=>{view=addDays(view,-1);render()};
 $('next').onclick=()=>{view=addDays(view,1);render()};
 let nt;$('note').addEventListener('input',e=>{clearTimeout(nt);nt=setTimeout(()=>{const s0=snapshot(),v=e.target.value.trim(),had=!!S.notes[view];
  if(v)S.notes[view]=v;else delete S.notes[view];if(!had&&v)toast('+'+NOTEXP+' XP · reflexão');save();render();after(s0)},700)});
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;
- for(const x of document.querySelectorAll('.tabs button'))x.setAttribute('aria-selected',x===b);
- for(const v of ['miss','goal','shop','attr','edit'])$('v-'+v).hidden=v!==b.dataset.v;scrollTo(0,0);render()});
+function goTab(v,anchor){for(const x of document.querySelectorAll('.tabs button'))x.setAttribute('aria-selected',x.dataset.v===v);
+ for(const k of ['miss','goal','shop','attr','edit'])$('v-'+k).hidden=k!==v;render();
+ if(anchor){const el=$(anchor);requestAnimationFrame(()=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}))}else scrollTo(0,0)}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)goTab(b.dataset.v)});
+$('rankb').onclick=()=>goTab('attr','titulos');
+$('tostg').onclick=()=>goTab('attr','estagios');
 $('ed').addEventListener('change',e=>{const r=e.target.closest('[data-i]'),f=e.target.dataset.f;if(!r||!f)return;
  const x=S.tasks[+r.dataset.i];x[f]=f==='xp'?+e.target.value:f==='h'?e.target.value:(e.target.value.trim()||x[f]);save();render()});
 $('ed').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const x=S.tasks[+b.dataset.del];
