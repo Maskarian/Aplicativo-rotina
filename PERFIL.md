@@ -42,12 +42,14 @@ Este arquivo guarda o que aprendemos sobre gostos, afinidades, dificuldades e pr
 - Missões com Caru: meta semanal de tempo de qualidade e recompensas na loja para os dois.
 - Acordar com prazo (07:00 por padrão): no prazo +10 XP; depois vale metade e não conta na meta semanal.
 - Registro de energia e humor, com a seção "Seus padrões" na Jornada (dia mais difícil, missão que mais escapa, relação entre academia e energia).
-
 - Coruja noturna dentro do app: registro semanal do que aprendeu (pessoal, profissional, crescimento), com XP, PDF e envio por e-mail.
+
+- Saberes (na aba Coruja): livros lidos viram categorias com níveis (Aprendiz, Estudioso, Mestre, Sábio); a cada 3 livros, um pergaminho com 3 indicações de leitura geradas pelo Claude.
 
 ## Observações da última conversa
 - Faz reflexão semanal do que aprende: quer guardar e compartilhar esses aprendizados (PDF, e-mail, WhatsApp).
 - Prefere tudo num app só, em vez de várias ferramentas separadas.
+- Gosta de ver o próprio conhecimento organizado e crescendo (categorias que somam livros) e de receber indicações de leitura como recompensa.
 
 ## Ideias para o futuro
 - Ajustar o prazo de acordar ao horário real dele.
