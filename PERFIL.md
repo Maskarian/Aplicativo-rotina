@@ -2,7 +2,7 @@
 
 Este arquivo guarda o que aprendemos sobre gostos, afinidades, dificuldades e preferências, para orientar a evolução do app de rotina (`app/`). Ele é atualizado a cada conversa sobre o app. A análise foi confirmada pelo próprio usuário.
 
-Última atualização: 29/11/2026
+Última atualização: 30/11/2026
 
 ## Identidade e motivação
 - Personagem: druida mítico, "Deus das Águas Silenciosas", com um lobo guardião de olhos azuis. Lema: "O silêncio que anuncia a tempestade."
@@ -42,6 +42,12 @@ Este arquivo guarda o que aprendemos sobre gostos, afinidades, dificuldades e pr
 - Missões com Caru: meta semanal de tempo de qualidade e recompensas na loja para os dois.
 - Acordar com prazo (07:00 por padrão): no prazo +10 XP; depois vale metade e não conta na meta semanal.
 - Registro de energia e humor, com a seção "Seus padrões" na Jornada (dia mais difícil, missão que mais escapa, relação entre academia e energia).
+
+- Coruja noturna dentro do app: registro semanal do que aprendeu (pessoal, profissional, crescimento), com XP, PDF e envio por e-mail.
+
+## Observações da última conversa
+- Faz reflexão semanal do que aprende: quer guardar e compartilhar esses aprendizados (PDF, e-mail, WhatsApp).
+- Prefere tudo num app só, em vez de várias ferramentas separadas.
 
 ## Ideias para o futuro
 - Ajustar o prazo de acordar ao horário real dele.
