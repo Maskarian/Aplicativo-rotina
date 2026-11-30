@@ -236,7 +236,31 @@ details.more summary{cursor:pointer;color:var(--blue);min-height:44px;display:fl
 .ohist span{display:block;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .owlcall{display:block;width:100%;text-align:left;background:#102633;border:1px solid var(--blue2);color:#dff3ff;border-radius:14px;padding:10px 12px;margin-bottom:10px;min-height:44px}
 .owlcall b{color:#f0d98f}
-@media(max-width:480px){.tabs button{font-size:13px}.shop{grid-template-columns:minmax(0,1fr)}.tabs button{font-size:14px}.hero{grid-template-columns:116px minmax(0,1fr);gap:14px}.frame{width:116px;height:162px}.er .row{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.wolf{grid-template-columns:76px minmax(0,1fr)}.wolf img{width:76px;height:100px}}
+.osw{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.osw button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:700 16px Cinzel,serif}
+.osw button[aria-pressed=true]{background:#173246;border-color:var(--blue);color:#dff3ff}
+.bform{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px}
+.bform .r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.bform label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.catc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.catc h3{font-size:16px;color:var(--gold)}
+.catc .lvl{font-size:14px;color:var(--blue);margin-top:2px}
+.catc p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.blist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.blist li{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.blist b{display:block}
+.blist small{display:block;font-size:14px;color:var(--mute)}
+.chipc{display:inline-block;font-size:13px;background:#123044;color:#bfe6fb;border-radius:99px;padding:0 8px;margin:4px 4px 0 0}
+.scroll{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;background:linear-gradient(120deg,#2a2412,#18221c);border:1px solid #b89a52;border-radius:14px;padding:12px;margin:14px 0}
+.scroll svg{width:56px;height:56px}
+.scroll p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.rec{background:var(--card);border:1px solid #b89a52;border-radius:14px;padding:12px;display:grid;gap:6px}
+.rec.dim{border-color:var(--line);opacity:.7}
+.rec p{margin:0;font-size:15px;color:var(--mute)}
+.rec .btns{margin-top:4px}
+.rec .sb{flex:1 1 auto}
+@media(max-width:480px){.cats{grid-template-columns:minmax(0,1fr)}.tabs button{font-size:13px}.shop{grid-template-columns:minmax(0,1fr)}.tabs button{font-size:14px}.hero{grid-template-columns:116px minmax(0,1fr);gap:14px}.frame{width:116px;height:162px}.er .row{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.wolf{grid-template-columns:76px minmax(0,1fr)}.wolf img{width:76px;height:100px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -303,6 +327,8 @@ details.more summary{cursor:pointer;color:var(--blue);min-height:44px;display:fl
  </section>
 
  <section id="v-owl" hidden>
+  <div class="osw" id="osw" role="group" aria-label="Seção da Coruja"><button data-os="w" aria-pressed="true">Semana</button><button data-os="s" aria-pressed="false">Saberes</button></div>
+  <div id="owlw">
   <div class="owlh"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#102633" stroke="#2f7fae"/><circle cx="49" cy="14" r="5" fill="#f0d98f"/><circle cx="52" cy="12" r="4.2" fill="#102633"/>
    <ellipse cx="32" cy="39" rx="16" ry="18" fill="#7a5c3e"/><ellipse cx="32" cy="45" rx="10" ry="11" fill="#c9a77c"/><path d="M17 24l5 8 4-8zM47 24l-5 8-4-8z" fill="#7a5c3e"/>
    <circle cx="26" cy="34" r="6.5" fill="#e9e0c9"/><circle cx="38" cy="34" r="6.5" fill="#e9e0c9"/><circle cx="26" cy="34" r="3.2" fill="#0d1310"/><circle cx="38" cy="34" r="3.2" fill="#0d1310"/><path d="M30 39h4l-2 4z" fill="#f0d98f"/></svg>
@@ -329,6 +355,28 @@ details.more summary{cursor:pointer;color:var(--blue);min-height:44px;display:fl
    <textarea id="oimp" aria-label="Resumo copiado da Coruja antiga" placeholder="Cole aqui o resumo copiado"></textarea>
    <div class="btns"><button class="btn" id="oimpb">Importar semana</button></div>
   </details>
+  </div>
+  <div id="owls" hidden>
+   <div class="owlh"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#102633" stroke="#2f7fae"/><path d="M14 20h16c2 0 2 1 2 3v26c0-2-1-3-3-3H14z" fill="#e9e0c9"/><path d="M50 20H34c-2 0-2 1-2 3v26c0-2 1-3 3-3h15z" fill="#d6c6a0"/><path d="M18 27h10M18 32h10M18 37h8M36 27h10M36 32h10M36 37h8" stroke="#8a6a45" stroke-width="1.6"/></svg>
+    <div><h2 style="font-size:22px">Saberes</h2><p>Cada livro lido vale +30 XP e +10 moedas e entra numa categoria. A cada 3 livros, um pergaminho traz indicações de leitura.</p></div></div>
+   <div id="scrollbox"></div>
+   <h2 class="sect">Adicionar livro lido</h2>
+   <form class="bform" id="bform">
+    <label>Título<input id="bt" required maxlength="120" autocomplete="off"></label>
+    <div class="r2"><label>Autor<input id="ba" maxlength="80" autocomplete="off"></label><label>Páginas<input id="bp" type="number" inputmode="numeric" min="1" max="5000"></label></div>
+    <div class="r2"><label>Terminei em<input id="bd" type="date"></label><label>Categorias (opcional)<input id="bc" maxlength="80" placeholder="o Claude sugere"></label></div>
+    <label>O que ficou desse livro (opcional)<textarea id="bn" maxlength="400" style="min-height:70px"></textarea></label>
+    <div class="btns" style="margin-top:0"><button class="btn" id="bsub">Adicionar ao Saberes</button></div>
+    <div class="omsg" id="bmsg" role="status"></div>
+   </form>
+   <p class="note">Se deixar as categorias em branco, o Claude classifica o livro e reaproveita as categorias que você já tem. Para escrever as suas, separe por vírgula.</p>
+   <h2 class="sect">Categorias <small id="catn" style="font:500 15px 'Alegreya Sans';color:var(--mute)"></small></h2>
+   <div class="cats" id="cats"></div>
+   <h2 class="sect">Indicações de leitura</h2>
+   <div class="gl" id="recs"></div>
+   <h2 class="sect">Livros lidos</h2>
+   <ul class="blist" id="blist"></ul>
+  </div>
  </section>
 
  <section id="v-shop" hidden>
@@ -441,6 +489,8 @@ const BOSSES=['Serpente da Névoa','Javali de Pedra','Corvo do Eco','Urso da Tor
 const STEPS={'páginas':[10,25,50],'sessões':[1],'horas':[0.5,1]};
 const QPRE={'páginas':[10,20,30,50],'horas':[0.5,1,1.5,2],'sessões':[1,2]};
 const DLB=10,MOODXP=5,HARDMAX=2,OWLXP=10,OWLC=2;
+const BOOKXP=30,BOOKC=10,PERSCROLL=3;
+const CLV=[[1,'Aprendiz'],[3,'Estudioso'],[5,'Mestre'],[10,'Sábio']];
 const OCATS=[['pessoal','Pessoal'],['profissional','Profissional'],['estudos','Crescimento']];
 const RANKS=[[1,'Gota'],[2,'Nascente'],[3,'Riacho'],[5,'Correnteza'],[7,'Cachoeira'],[10,'Rio Profundo'],[14,'Guardião das Águas'],[18,'Tempestade Contida'],[25,'Deus das Águas Silenciosas']];
 const POW=[
@@ -474,7 +524,8 @@ const norm=o=>{for(const k of ['log','bonus','notes','prot'])if(!o[k]||typeof o[
   if(o.shop)for(const id of ['r-surpresa','r-jantar'])if(!o.shop.some(r=>r.id===id))o.shop.splice(Math.max(0,o.shop.length-1),0,{...SHOP.find(r=>r.id===id)});
   o.v=5}
  if(!Array.isArray(o.goals))o.goals=[];if(!Array.isArray(o.shop))o.shop=[];if(!Array.isArray(o.spent))o.spent=[];
- if(!o.qty||typeof o.qty!=='object')o.qty={};if(!o.extra||typeof o.extra!=='object')o.extra={};for(const k of ['mood','hard','owl'])if(!o[k]||typeof o[k]!=='object')o[k]={};o.bought=+o.bought||0;
+ if(!o.qty||typeof o.qty!=='object')o.qty={};if(!o.extra||typeof o.extra!=='object')o.extra={};if(!Array.isArray(o.books))o.books=[];if(!Array.isArray(o.recs))o.recs=[];o.scrolls=+o.scrolls||0;
+ for(const k of ['mood','hard','owl'])if(!o[k]||typeof o[k]!=='object')o[k]={};o.bought=+o.bought||0;
  return o};
 let S=fresh(),view=today(),ref=null,saving=false,again=false,timer=null;
 
@@ -495,12 +546,12 @@ const owlFilled=w=>OCATS.filter(([k])=>S.owl[w]&&String(S.owl[w][k]||'').trim())
 const owlCount=()=>Object.keys(S.owl).reduce((a,w)=>a+owlFilled(w),0);
 const xdone=d=>(S.extra[d]||[]).filter(x=>x.d);
 function earned(){let c=0;for(const d in S.log)for(const k in S.log[d])c+=ecoin(S.log[d][k]);
- for(const d in S.extra)for(const x of xdone(d))c+=coinOf(x.xp);c+=owlCount()*OWLC;c+=fullP('w')*CHEST.c;
+ for(const d in S.extra)for(const x of xdone(d))c+=coinOf(x.xp);c+=owlCount()*OWLC+S.books.length*BOOKC;c+=fullP('w')*CHEST.c;
  c+=Object.keys(S.bonus).length*10+Object.keys(S.notes).length*2;for(const x of gdone())c+=RW[x.g.p].c;return c}
 const spentSum=()=>S.spent.reduce((a,b)=>a+(+b.c||0),0);
 const wallet=()=>earned()-spentSum();
 function dayXP(d){let x=moodDone(d)?MOODXP:0;for(const k in S.log[d]||{})x+=S.log[d][k].xp;for(const e of xdone(d))x+=+e.xp;return x+(S.bonus[d]?BONUS:0)+(S.notes[d]?NOTEXP:0)}
-function total(){const ds=new Set([...Object.keys(S.log),...Object.keys(S.bonus),...Object.keys(S.notes),...Object.keys(S.extra),...Object.keys(S.mood)]);let x=0;for(const d of ds)x+=dayXP(d);for(const g of gdone())x+=RW[g.g.p].xp;return x+fullP('w')*CHEST.xp+owlCount()*OWLXP}
+function total(){const ds=new Set([...Object.keys(S.log),...Object.keys(S.bonus),...Object.keys(S.notes),...Object.keys(S.extra),...Object.keys(S.mood)]);let x=0;for(const d of ds)x+=dayXP(d);for(const g of gdone())x+=RW[g.g.p].xp;return x+fullP('w')*CHEST.xp+owlCount()*OWLXP+S.books.length*BOOKXP}
 function lvl(xp){let n=1,need=100;while(xp>=need){xp-=need;n++;need=100+50*(n-1)}return{n,cur:xp,need}}
 function rank(n){let r=RANKS[0][1];for(const [l,t] of RANKS)if(n>=l)r=t;return r}
 function valid(day){const L=S.log[day]||{},n=forDay(day).length;return n>0&&Object.keys(L).length>=Math.max(1,Math.ceil(n*(S.hard[day]?.3:.6)))}
@@ -531,6 +582,7 @@ function achievements(){const c=counts(),b=best(),T=total(),ax=attrXP(),minA=Mat
   {n:'Semana impecável',d:'Cumprir todas as missões semanais de uma semana',v:fullP('w'),g:1},
   {n:'Mês do rio',d:'Cumprir todas as missões mensais de um mês',v:fullP('m'),g:1},
   {n:'Tesouro do rio',d:'Juntar 500 moedas ao todo',v:earned(),g:500},
+  {n:'Biblioteca viva',d:'Registrar 5 livros lidos no Saberes',v:S.books.length,g:5},
   {n:'Sabedoria da coruja',d:'Registrar aprendizados em 4 semanas',v:Object.keys(S.owl).filter(w=>owlFilled(w)).length,g:4}
  ].map(a=>({...a,on:a.v>=a.g}))}
 function fullP(p){const gs=S.goals.filter(g=>g.p===p);if(!gs.length)return 0;const m={};for(const x of gdone())if(x.g.p===p)m[x.k]=(m[x.k]||0)+1;return Object.values(m).filter(v=>v>=gs.length).length}
@@ -574,7 +626,35 @@ function renderPatterns(){const t=today(),first=Object.keys(S.log).sort()[0];
  else ins.push('Registre energia e humor por alguns dias e o app mostra como eles se ligam às suas missões.');
  $('ins').innerHTML=ins.map(x=>`<li>${x}</li>`).join('')}
 let owk=monday(today()),oscope='w',omailer=null,odl=null;
-function renderOwl(){const t=today(),cur=monday(t),d=S.owl[owk]||{};
+let osec='w',sampler,bbusy=false,rbusy=false;
+function catMap(){const m={};for(const b of S.books)for(const c of (b.cats&&b.cats.length?b.cats:['Sem categoria'])){const x=m[c]||(m[c]={n:0,p:0,t:[]});x.n++;x.p+=+b.p||0;x.t.push(b.t)}return m}
+const clvl=n=>{let r=CLV[0];for(const l of CLV)if(n>=l[0])r=l;return r};
+const scrollsPending=()=>Math.max(0,Math.floor(S.books.length/PERSCROLL)-S.scrolls);
+function renderSaberes(){
+ for(const b of $('osw').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.os===osec);
+ $('owlw').hidden=osec!=='w';$('owls').hidden=osec!=='s';
+ if(!$('bd').value&&document.activeElement!==$('bd'))$('bd').value=today();
+ const pend=scrollsPending(),left=PERSCROLL-S.books.length%PERSCROLL;
+ const scr=`<svg viewBox="0 0 56 56" aria-hidden="true"><rect x="12" y="10" width="32" height="36" rx="3" fill="#e9e0c9"/><rect x="8" y="6" width="40" height="8" rx="4" fill="#b89a52"/><rect x="8" y="42" width="40" height="8" rx="4" fill="#b89a52"/><path d="M18 22h20M18 28h20M18 34h14" stroke="#8a6a45" stroke-width="2"/></svg>`;
+ $('scrollbox').innerHTML=pend?`<div class="scroll">${scr}<div><b>${pend>1?pend+' pergaminhos de leitura':'Um pergaminho de leitura'} para abrir</b><p>O Claude escolhe 3 livros a partir das suas categorias.</p><div class="btns" style="margin-top:8px"><button class="btn" id="opensc"${rbusy?' disabled':''}>${rbusy?'Abrindo…':'Abrir pergaminho'}</button></div><div class="omsg" id="rmsg"></div></div></div>`
+  :`<div class="scroll" style="opacity:.75">${scr}<div><b>Próximo pergaminho</b><p>Faltam ${left} ${left>1?'livros':'livro'} para ganhar novas indicações de leitura.</p></div></div>`;
+ const m=catMap(),cs=Object.keys(m).sort((a,b)=>m[b].n-m[a].n||a.localeCompare(b));
+ $('catn').textContent=cs.length?cs.length+(cs.length>1?' categorias':' categoria'):'';
+ $('cats').innerHTML=cs.length?cs.map(c=>{const x=m[c],l=clvl(x.n),nx=CLV.find(v=>v[0]>x.n);return `<div class="catc"><h3>${esc(c)}</h3><div class="lvl">${l[1]} · ${x.n} ${x.n>1?'livros':'livro'}${x.p?' · '+x.p.toLocaleString('pt-BR')+' páginas':''}</div>
+  <div class="bar"><i style="width:${nx?Math.min(100,x.n/nx[0]*100):100}%"></i></div><p>${nx?'Próximo nível, '+nx[1]+', com '+nx[0]+' livros.':'Nível máximo.'}</p><p>${x.t.slice(-4).map(esc).join(' · ')}</p></div>`}).join(''):'<p class="note">Suas categorias aparecem aqui conforme você adiciona livros.</p>';
+ const rs=S.recs.filter(r=>r.s!=='x').slice().reverse();
+ $('recs').innerHTML=rs.length?rs.map(r=>`<div class="rec${r.s==='l'?' dim':''}"><b>${esc(r.t)}</b><span class="note" style="margin:0">${esc(r.a||'')}${r.c?' · '+esc(r.c):''}</span><p>${esc(r.w||'')}</p>
+  <div class="btns">${r.s==='l'?'<span class="tag blue">Lido</span>':`<button class="sb${r.s==='q'?' on':' ghost'}" data-rq="${esc(r.id)}">${r.s==='q'?'Na lista':'Quero ler'}</button><button class="sb ghost" data-rl="${esc(r.id)}">Já li</button><button class="sb ghost" data-rx="${esc(r.id)}">Dispensar</button>`}</div></div>`).join(''):'<p class="note">Ainda não há indicações. Elas chegam nos pergaminhos.</p>';
+ $('blist').innerHTML=S.books.length?S.books.slice().reverse().map(b=>`<li><div><b>${esc(b.t)}</b><small>${esc(b.a||'Autor não informado')}${b.p?' · '+(+b.p)+' páginas':''}${b.d?' · '+new Date(b.d+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric'}):''}</small>${(b.cats||[]).map(c=>`<span class="chipc">${esc(c)}</span>`).join('')}${b.n?`<small>${esc(b.n)}</small>`:''}</div><button class="xdel" data-bd="${esc(b.id)}" aria-label="Remover ${esc(b.t)}">×</button></li>`).join(''):'<li class="note" style="display:block">Nenhum livro ainda. Comece pelo último que você terminou.</li>';
+}
+async function getSampler(){if(sampler!==undefined)return sampler;sampler=await (window.claude?window.claude.use('sample'):Promise.resolve(null)).catch(()=>null);return sampler}
+const sampleErr=c=>c==='not_granted'?'Você não permitiu que o app consulte o Claude.':c==='rate_limited'?'Muitas consultas agora. Tente de novo daqui a pouco.':c==='sampling_disabled'?'O Claude não está disponível para esta conta.':c==='session_expired'?'Entre de novo no Claude e tente outra vez.':'O Claude não respondeu desta vez. Tente de novo.';
+async function classify(b){const sm=await getSampler();if(!sm)return null;
+ const ex=Object.keys(catMap()).filter(c=>c!=='Sem categoria');
+ const r=await sm.json('Você organiza a biblioteca pessoal de um leitor brasileiro. Classifique o livro abaixo em 1 a 3 categorias temáticas curtas em português (1 a 3 palavras cada, inicial maiúscula, sem emojis). Reaproveite uma categoria existente sempre que fizer sentido, escrita exatamente igual; crie uma nova só se nenhuma servir.\n\nCategorias existentes: '+(ex.join('; ')||'nenhuma')+'\n\nLivro: '+b.t+(b.a?' — '+b.a:'')+(b.n?'\nO que o leitor anotou: '+b.n:'')+'\n\nResponda só com JSON, por exemplo {"categorias":["Liderança","Hábitos"]}',{modelTier:'quick'});
+ const cs=(r&&Array.isArray(r.categorias)?r.categorias:[]).map(x=>String(x).trim().slice(0,40)).filter(Boolean).slice(0,3);
+ return cs.map(c=>ex.find(e=>e.toLowerCase()===c.toLowerCase())||c)}
+function renderOwl(){renderSaberes();const t=today(),cur=monday(t),d=S.owl[owk]||{};
  const dw=new Date(t+'T12:00').getDay(),empty=!owlFilled(cur);
  $('owlcall').hidden=!(empty&&((dw===5&&new Date().getHours()>=18)||dw===6||dw===0));
  $('owk').firstChild.textContent=owk===cur?'Esta semana':owk===addDays(cur,-7)?'Semana passada':'Semana anterior';
@@ -784,7 +864,7 @@ $('ed').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!
 $('add').onclick=()=>{S.tasks.push({id:'m'+Date.now().toString(36),t:'Nova missão',h:'',a:'aut',xp:15,d:'t'});save();render();
  const ins=$('ed').querySelectorAll('input[data-f=t]');const l=ins[ins.length-1];l.focus();l.select()};
 $('reset').onclick=()=>ask('Restaurar as missões padrão? Seu XP continua.',()=>{S.tasks=DEF.map(t=>({...t}));save();render()});
-$('wipe').onclick=()=>ask('Zerar todo o XP, moedas e histórico? Não dá para desfazer.',()=>{S.log={};S.bonus={};S.notes={};S.prot={};S.qty={};S.extra={};S.mood={};S.hard={};S.owl={};S.spent=[];S.bought=0;save();render()});
+$('wipe').onclick=()=>ask('Zerar todo o XP, moedas e histórico? Não dá para desfazer.',()=>{S.log={};S.bonus={};S.notes={};S.prot={};S.qty={};S.extra={};S.mood={};S.hard={};S.owl={};S.books=[];S.recs=[];S.scrolls=0;S.spent=[];S.bought=0;save();render()});
 $('exp').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Progresso copiado. Guarde em um lugar seguro.')}catch(e){
  $('mbox').innerHTML=`<h2 style="font-size:22px">Copie o texto abaixo</h2><textarea readonly id="bk">${esc(JSON.stringify(S))}</textarea><div class="btns" style="justify-content:center"><button class="btn" id="mok">Fechar</button></div>`;$('modal').hidden=false;$('bk').select()}};
 $('imp').onclick=()=>{$('mbox').innerHTML=`<h2 style="font-size:22px">Cole sua cópia</h2><textarea id="bk" aria-label="Cópia do progresso"></textarea><p id="bke"></p><div class="btns" style="justify-content:center"><button class="btn" id="bkok">Restaurar</button><button class="btn ghost" id="mok">Cancelar</button></div>`;$('modal').hidden=false;$('bk').focus()};
@@ -802,6 +882,34 @@ for(const [k] of OCATS)$('o-'+k).addEventListener('input',e=>{$('osv').dataset.b
  if(OCATS.some(([c])=>String(d[c]).trim())){d.at=Date.now();S.owl[w]=d}else delete S.owl[w];
  const gain=owlFilled(w)-before;if(gain>0)toast('+'+gain*OWLXP+' XP · +'+gain*OWLC+' moedas · Coruja noturna');
  delete $('osv').dataset.busy;save();render();after(s0)},700)});
+$('osw').addEventListener('click',e=>{const b=e.target.closest('[data-os]');if(b){osec=b.dataset.os;render()}});
+$('bform').addEventListener('submit',async e=>{e.preventDefault();if(bbusy)return;const t=$('bt').value.trim();if(!t){$('bt').focus();return}
+ const b={id:'b'+Date.now().toString(36),t,a:$('ba').value.trim(),p:Math.max(0,Math.round(+$('bp').value||0))||'',d:$('bd').value||today(),n:$('bn').value.trim(),cats:$('bc').value.split(',').map(x=>x.trim().slice(0,40)).filter(Boolean).slice(0,3)};
+ if(S.books.some(x=>x.t.toLowerCase()===t.toLowerCase()&&(x.a||'').toLowerCase()===b.a.toLowerCase())){$('bmsg').textContent='Esse livro já está no Saberes.';$('bmsg').className='omsg err';return}
+ bbusy=true;$('bsub').disabled=true;
+ if(!b.cats.length){$('bmsg').className='omsg';$('bmsg').textContent='O Claude está classificando o livro…';
+  try{b.cats=await classify(b)||[]}catch(err){$('bmsg').className='omsg err';$('bmsg').textContent=sampleErr(err&&err.code)+' O livro entrou sem categoria; você pode removê-lo e adicionar de novo com categorias.'}}
+ const s0=snapshot();for(const r of S.recs)if(r.s!=='l'&&r.t.toLowerCase()===t.toLowerCase())r.s='l';
+ S.books.push(b);for(const id of ['bt','ba','bp','bc','bn'])$(id).value='';$('bd').value=today();
+ if(b.cats.length||!$('bmsg').classList.contains('err')){$('bmsg').className='omsg';$('bmsg').textContent='Adicionado'+(b.cats.length?' em '+b.cats.join(', '):'')+'.'}
+ bbusy=false;$('bsub').disabled=false;toast('+'+BOOKXP+' XP · +'+BOOKC+' moedas · '+t);
+ if(S.books.length%PERSCROLL===0)setTimeout(()=>toast('Novo pergaminho de leitura no Saberes!'),2400);
+ save();render();after(s0)});
+$('owls').addEventListener('click',async e=>{const q=e.target.closest('[data-rq],[data-rl],[data-rx],[data-bd],#opensc');if(!q)return;
+ if(q.id==='opensc'){if(rbusy)return;const sm=await getSampler();if(!sm){$('rmsg').textContent='Abra esta página no Claude para receber indicações.';return}
+  rbusy=true;render();const m=catMap();
+  const prompt='Você é um bibliotecário que indica leituras a um leitor brasileiro. Sugira exatamente 3 livros reais, conhecidos e com edição em português, que ele ainda não leu. Dois devem aprofundar as categorias em que ele mais lê; um deve abrir uma área vizinha que combine com os interesses dele.\n\nCategorias (livros lidos em cada): '+Object.keys(m).map(c=>c+' ('+m[c].n+')').join('; ')+'\n\nLivros já lidos (não repita): '+S.books.map(b=>b.t+(b.a?' — '+b.a:'')).join('; ')+'\n\nJá indicados antes (não repita): '+(S.recs.map(r=>r.t).join('; ')||'nenhum')+'\n\nResponda só com JSON: uma lista de 3 objetos {"titulo":"…","autor":"…","categoria":"…","porque":"uma frase curta dizendo por que combina com ele"}';
+  try{const r=await sm.json(prompt,{cache:false});const arr=(Array.isArray(r)?r:[]).filter(x=>x&&x.titulo).slice(0,3);
+   if(!arr.length)throw {code:'upstream_error'};const at=Date.now();
+   arr.forEach((x,i)=>S.recs.push({id:'r'+at.toString(36)+i,t:String(x.titulo).slice(0,120),a:String(x.autor||'').slice(0,80),c:String(x.categoria||'').slice(0,40),w:String(x.porque||'').slice(0,240),s:'n',at}));
+   S.scrolls++;rbusy=false;save();render();toast('Pergaminho aberto: 3 novas indicações!')}
+  catch(err){rbusy=false;render();$('rmsg').textContent=sampleErr(err&&err.code)}return}
+ const id=q.dataset.rq||q.dataset.rl||q.dataset.rx;const r=S.recs.find(x=>x.id===id);
+ if(q.dataset.bd){const b=S.books.find(x=>x.id===q.dataset.bd);if(b)ask('Remover “'+esc(b.t)+'” do Saberes? O XP e as moedas dele também saem.',()=>{S.books=S.books.filter(x=>x!==b);save();render()});return}
+ if(!r)return;
+ if(q.dataset.rq){r.s=r.s==='q'?'n':'q';save();render()}
+ else if(q.dataset.rx){r.s='x';save();render()}
+ else{$('bt').value=r.t;$('ba').value=r.a;$('bc').value=r.c||'';$('bt').scrollIntoView({block:'center'});$('bp').focus();$('bmsg').className='omsg';$('bmsg').textContent='Complete as páginas e a data e toque em Adicionar.'}});
 $('oprev').onclick=()=>{owk=addDays(owk,-7);render()};
 $('onext').onclick=()=>{if(owk<monday(today())){owk=addDays(owk,7);render()}};
 $('owlcall').onclick=()=>{owk=monday(today());goTab('owl')};
