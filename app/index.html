@@ -260,6 +260,9 @@ details.more summary{cursor:pointer;color:var(--blue);min-height:44px;display:fl
 .rec p{margin:0;font-size:15px;color:var(--mute)}
 .rec .btns{margin-top:4px}
 .rec .sb{flex:1 1 auto}
+.optrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.optrow span{font-size:14px;color:var(--mute)}
+.optrow .sb{flex:0 1 auto}
 @media(max-width:480px){.cats{grid-template-columns:minmax(0,1fr)}.tabs button{font-size:13px}.shop{grid-template-columns:minmax(0,1fr)}.tabs button{font-size:14px}.hero{grid-template-columns:116px minmax(0,1fr);gap:14px}.frame{width:116px;height:162px}.er .row{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.wolf{grid-template-columns:76px minmax(0,1fr)}.wolf img{width:76px;height:100px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -306,6 +309,7 @@ details.more summary{cursor:pointer;color:var(--blue);min-height:44px;display:fl
    <div class="hardrow"><button class="sb ghost" id="hardb" aria-pressed="false">Dia difícil</button><span id="hardt"></span></div>
   </div>
   <ul class="list" id="list"></ul>
+  <div class="optrow" id="optrow"></div>
   <h2 class="sect" style="margin-top:18px">Missões extras</h2>
   <ul class="list" id="xlist"></ul>
   <form id="xform" class="qa"><input id="xt" maxlength="80" placeholder="Algo a mais que surgiu no dia" aria-label="Nova missão extra"><select id="xxp" aria-label="XP da missão extra"><option value="5">5 XP</option><option value="10" selected>10 XP</option><option value="15">15 XP</option><option value="20">20 XP</option><option value="30">30 XP</option></select><button class="sb">Adicionar</button></form>
@@ -416,7 +420,7 @@ details.more summary{cursor:pointer;color:var(--blue);min-height:44px;display:fl
   <h2 class="sect">Suas missões</h2>
   <div class="ed" id="ed"></div>
   <div class="btns"><button class="btn" id="add">+ Nova missão</button><button class="btn ghost" id="reset">Restaurar padrão</button></div>
-  <p class="note">Em cada missão: horário, atributo, XP, dias, prazo opcional (marcada até o prazo ganha +10 XP; depois dele vale metade e não conta na meta semanal) e se soma em uma meta mensal. “Úteis” aparece de segunda a sexta; “Fim de semana”, sábado e domingo; “Todos”, todo dia. Alterações salvam sozinhas.</p>
+  <p class="note">Em cada missão: horário, atributo, XP, dias, prazo opcional (marcada até o prazo ganha +10 XP; depois dele vale metade e não conta na meta semanal) e se soma em uma meta mensal. “Úteis” aparece de segunda a sexta; “Fim de semana”, sábado e domingo; “Todos”, todo dia. Com “Outros dias: opcional”, a missão fica disponível nos demais dias para você ativar quando quiser. Alterações salvam sozinhas.</p>
   <h2 class="sect">Metas semanais e mensais</h2>
   <div class="ed" id="ged"></div>
   <div class="btns"><button class="btn" id="addw">+ Meta semanal</button><button class="btn" id="addm">+ Meta mensal</button></div>
@@ -458,7 +462,7 @@ const DEF=[
  {id:'silencio',t:'Alongamento e 10 min de silêncio',h:'',a:'emo',xp:15,d:'t'},
  {id:'natureza',t:'Tempo ao ar livre',h:'',a:'nat',xp:10,d:'t'},
  {id:'dividir',t:'Dividir algo com alguém de confiança',h:'',a:'ale',xp:25,d:'t',w:1},
- {id:'caru',t:'Tempo de qualidade com Caru',h:'',a:'ale',xp:25,d:'f'},
+ {id:'caru',t:'Tempo de qualidade com Caru',h:'',a:'ale',xp:25,d:'f',o:'1'},
  {id:'casa',t:'Ajudar nas tarefas de casa',h:'',a:'lea',xp:20,d:'f'},
  {id:'leitura',t:'Leitura',h:'',a:'emo',xp:15,d:'f',q:'g-pag'},
  {id:'projetos',t:'Avançar projetos no Claude',h:'',a:'aut',xp:20,d:'f',q:'g-cl'}
@@ -509,7 +513,7 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
 const today=()=>iso(new Date());
 const cp=a=>a.map(x=>({...x}));
-const fresh=()=>({v:5,tasks:cp(DEF),log:{},bonus:{},notes:{},prot:{},extra:{},mood:{},hard:{},owl:{},goals:cp(GOALS),shop:cp(SHOP),spent:[],qty:{},bought:0});
+const fresh=()=>({v:6,act:{},tasks:cp(DEF),log:{},bonus:{},notes:{},prot:{},extra:{},mood:{},hard:{},owl:{},goals:cp(GOALS),shop:cp(SHOP),spent:[],qty:{},bought:0});
 const norm=o=>{for(const k of ['log','bonus','notes','prot'])if(!o[k]||typeof o[k]!=='object')o[k]={};
  if(!(o.v>=2)){const a=o.tasks.find(t=>t.id==='academia');if(a&&a.d==='t')a.d='u';
   for(const t of DEF)if(t.d==='f'&&!o.tasks.some(x=>x.id===t.id))o.tasks.push({...t});o.v=2}
@@ -523,15 +527,19 @@ const norm=o=>{for(const k of ['log','bonus','notes','prot'])if(!o[k]||typeof o[
   if(o.goals&&!G('g-caru')&&T('caru'))o.goals.push({...GOALS.find(g=>g.id==='g-caru')});
   if(o.shop)for(const id of ['r-surpresa','r-jantar'])if(!o.shop.some(r=>r.id===id))o.shop.splice(Math.max(0,o.shop.length-1),0,{...SHOP.find(r=>r.id===id)});
   o.v=5}
+ if(!(o.v>=6)){const c=o.tasks.find(t=>t.id==='caru');if(c&&!c.o)c.o='1';o.v=6}
+ if(!o.act||typeof o.act!=='object')o.act={};
  if(!Array.isArray(o.goals))o.goals=[];if(!Array.isArray(o.shop))o.shop=[];if(!Array.isArray(o.spent))o.spent=[];
  if(!o.qty||typeof o.qty!=='object')o.qty={};if(!o.extra||typeof o.extra!=='object')o.extra={};if(!Array.isArray(o.books))o.books=[];if(!Array.isArray(o.recs))o.recs=[];o.scrolls=+o.scrolls||0;
  for(const k of ['mood','hard','owl'])if(!o[k]||typeof o[k]!=='object')o[k]={};o.bought=+o.bought||0;
  return o};
 let S=fresh(),view=today(),ref=null,saving=false,again=false,timer=null;
 
-function forDay(day){const wd=new Date(day+'T12:00').getDay();const util=wd>0&&wd<6;
- return S.tasks.filter(t=>t.d==='t'||(t.d==='u'?util:!util)).sort((a,b)=>(a.h||'99')<(b.h||'99')?-1:(a.h||'99')>(b.h||'99')?1:0)}
-function challenge(day){const l=forDay(day);if(!l.length)return null;let h=7;for(const c of day)h=(h*31+c.charCodeAt(0))%1000003;return l[h%l.length].id}
+const onDay=(t,util)=>t.d==='t'||(t.d==='u'?util:!util);
+function optFor(day){const wd=new Date(day+'T12:00').getDay(),util=wd>0&&wd<6;return S.tasks.filter(t=>t.o&&!onDay(t,util))}
+function forDay(day,base){const wd=new Date(day+'T12:00').getDay();const util=wd>0&&wd<6,A=(!base&&S.act[day])||{};
+ return S.tasks.filter(t=>onDay(t,util)||(t.o&&A[t.id])).sort((a,b)=>(a.h||'99')<(b.h||'99')?-1:(a.h||'99')>(b.h||'99')?1:0)}
+function challenge(day){const l=forDay(day,1);if(!l.length)return null;let h=7;for(const c of day)h=(h*31+c.charCodeAt(0))%1000003;return l[h%l.length].id}
 const monday=d=>addDays(d,-((new Date(d+'T12:00').getDay()+6)%7));
 const pkey=(g,d)=>g.p==='w'?monday(d):d.slice(0,7);
 function inPeriod(g,key,d){return g.p==='w'?monday(d)===key:d.slice(0,7)===key}
@@ -599,7 +607,10 @@ function renderLadders(T,n,stk,wi){
   <span class="rt"><b>${WB[i]?'+'+WB[i]+'%':'0%'}</b><br>${st==='cur'?'Atual':st==='ok'?'Alcançado':'faltam '+left+(left>1?' dias':' dia')}</span></li>`}).join('')}
 function dlState(x){if(!x.dl)return null;if(view!==today())return 'late';const [H,M]=x.dl.split(':').map(Number),n=new Date();return n.getHours()*60+n.getMinutes()<=H*60+M?'ok':'late'}
 function xpFor(x,ch,win){let xp=+x.xp*(ch?2:1)+(win?ONTIME:0);const st=dlState(x);if(st==='ok')xp+=DLB;else if(st==='late')xp=Math.round(xp/2);return xp}
-function renderDay(){const m=S.mood[view]||{};
+function renderOpt(){const ops=optFor(view),A=S.act[view]||{},L=S.log[view]||{};
+ $('optrow').innerHTML=ops.length?'<span>Opcional hoje:</span>'+ops.map(t=>A[t.id]?(L[t.id]?'':`<button class="sb on" data-opt="${esc(t.id)}" aria-pressed="true">Desativar: ${esc(t.t)}</button>`):`<button class="sb ghost" data-opt="${esc(t.id)}" aria-pressed="false">+ Ativar: ${esc(t.t)}</button>`).join(''):'';
+ if(ops.length&&ops.every(t=>A[t.id]&&L[t.id]))$('optrow').innerHTML=''}
+function renderDay(){renderOpt();const m=S.mood[view]||{};
  for(const [k,id] of [['e','segE'],['h','segH']])$(id).innerHTML=[1,2,3,4,5].map(v=>`<button data-m="${k}" data-v="${v}" aria-pressed="${m[k]===v}" aria-label="${v} de 5">${v}</button>`).join('');
  const used=hardUsed(view),on=!!S.hard[view];$('hardb').setAttribute('aria-pressed',on);$('hardb').className='sb '+(on?'on':'ghost');
  $('hardb').disabled=!on&&used>=HARDMAX;
@@ -791,6 +802,7 @@ function renderEdit(){
   <select data-f="xp" id="x-${i}" aria-label="XP">${opt({10:'10 XP',15:'15 XP',20:'20 XP',25:'25 XP',30:'30 XP',50:'50 XP'},x.xp)}</select>
   <select data-f="d" id="d-${i}" aria-label="Dias">${opt({t:'Todos',u:'Úteis',f:'Fim de semana'},x.d)}</select>
   <input data-f="dl" id="dl-${i}" type="time" value="${esc(x.dl||'')}" aria-label="Prazo para valer (opcional)" title="Prazo: só vale inteiro se marcar até este horário">
+  <select data-f="o" id="o-${i}" aria-label="Nos outros dias">${opt({'':'Outros dias: não aparece','1':'Outros dias: opcional'},x.o||'')}</select>
   <select data-f="q" id="q-${i}" aria-label="Soma em meta mensal">${opt(Object.fromEntries([['','Não soma em meta'],...S.goals.filter(g=>g.p==='m').map(g=>[g.id,'Soma em: '+esc(g.t)])]),x.q||'')}</select></div></div>`).join('');
 }
 
@@ -858,13 +870,13 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
 $('rankb').onclick=()=>goTab('attr','titulos');
 $('tostg').onclick=()=>goTab('attr','estagios');
 $('ed').addEventListener('change',e=>{const r=e.target.closest('[data-i]'),f=e.target.dataset.f;if(!r||!f)return;
- const x=S.tasks[+r.dataset.i];x[f]=f==='xp'?+e.target.value:(f==='h'||f==='dl'||f==='q')?e.target.value:(e.target.value.trim()||x[f]);if(f==='dl'&&!x.dl)delete x.dl;if(f==='q'&&!x.q)delete x.q;save();render()});
+ const x=S.tasks[+r.dataset.i];x[f]=f==='xp'?+e.target.value:(f==='h'||f==='dl'||f==='q'||f==='o')?e.target.value:(e.target.value.trim()||x[f]);if(f==='dl'&&!x.dl)delete x.dl;if(f==='q'&&!x.q)delete x.q;if(f==='o'&&!x.o)delete x.o;save();render()});
 $('ed').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const x=S.tasks[+b.dataset.del];
  ask('Remover “'+esc(x.t)+'”?',()=>{S.tasks.splice(+b.dataset.del,1);save();render()})});
 $('add').onclick=()=>{S.tasks.push({id:'m'+Date.now().toString(36),t:'Nova missão',h:'',a:'aut',xp:15,d:'t'});save();render();
  const ins=$('ed').querySelectorAll('input[data-f=t]');const l=ins[ins.length-1];l.focus();l.select()};
 $('reset').onclick=()=>ask('Restaurar as missões padrão? Seu XP continua.',()=>{S.tasks=DEF.map(t=>({...t}));save();render()});
-$('wipe').onclick=()=>ask('Zerar todo o XP, moedas e histórico? Não dá para desfazer.',()=>{S.log={};S.bonus={};S.notes={};S.prot={};S.qty={};S.extra={};S.mood={};S.hard={};S.owl={};S.books=[];S.recs=[];S.scrolls=0;S.spent=[];S.bought=0;save();render()});
+$('wipe').onclick=()=>ask('Zerar todo o XP, moedas e histórico? Não dá para desfazer.',()=>{S.log={};S.bonus={};S.notes={};S.prot={};S.qty={};S.extra={};S.mood={};S.hard={};S.owl={};S.act={};S.books=[];S.recs=[];S.scrolls=0;S.spent=[];S.bought=0;save();render()});
 $('exp').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Progresso copiado. Guarde em um lugar seguro.')}catch(e){
  $('mbox').innerHTML=`<h2 style="font-size:22px">Copie o texto abaixo</h2><textarea readonly id="bk">${esc(JSON.stringify(S))}</textarea><div class="btns" style="justify-content:center"><button class="btn" id="mok">Fechar</button></div>`;$('modal').hidden=false;$('bk').select()}};
 $('imp').onclick=()=>{$('mbox').innerHTML=`<h2 style="font-size:22px">Cole sua cópia</h2><textarea id="bk" aria-label="Cópia do progresso"></textarea><p id="bke"></p><div class="btns" style="justify-content:center"><button class="btn" id="bkok">Restaurar</button><button class="btn ghost" id="mok">Cancelar</button></div>`;$('modal').hidden=false;$('bk').focus()};
@@ -944,6 +956,11 @@ $('oimpb').onclick=()=>{const txt=$('oimp').value;const m=txt.match(/(\d{2})\/(\
  if(!v.pessoal&&!v.profissional&&!v.estudos){toast('Não encontrei textos para importar.');return}
  for(const k in v)if(v[k])o[k]=(o[k]&&String(o[k]).trim()&&o[k]!==v[k]?o[k]+'\n':'')+(o[k]===v[k]?'':v[k])||o[k];o.at=Date.now();S.owl[w]=o;
  $('oimp').value='';owk=w;save();render();after(s0);toast('Semana de '+range(w)+' importada.')};
+$('optrow').addEventListener('click',e=>{const b=e.target.closest('[data-opt]');if(!b)return;const id=b.dataset.opt,t=S.tasks.find(x=>x.id===id);if(!t)return;
+ const s0=snapshot(),A=S.act[view]||(S.act[view]={});
+ if(A[id]){if(S.log[view]&&S.log[view][id])return;delete A[id];if(!Object.keys(A).length)delete S.act[view];toast(t.t+' desativada hoje.')}
+ else{A[id]=1;toast(t.t+' ativada hoje.')}
+ checkFull();save();render();after(s0)});
 $('xform').addEventListener('submit',e=>{e.preventDefault();const t=$('xt').value.trim();if(!t){$('xt').focus();return}
  (S.extra[view]||(S.extra[view]=[])).push({t,xp:+$('xxp').value,d:0});$('xt').value='';save();render()});
 $('xlist').addEventListener('click',e=>{const b=e.target.closest('[data-x],[data-xd]');if(!b)return;const X=S.extra[view]||[];
@@ -976,14 +993,14 @@ $('ged').addEventListener('click',e=>{const b=e.target.closest('[data-gdel]');if
 $('addw').onclick=()=>{S.goals.push({id:'g'+Date.now().toString(36),p:'w',t:'Nova meta semanal',n:3,task:(S.tasks[0]||{}).id});save();render()};
 $('addm').onclick=()=>{S.goals.push({id:'g'+Date.now().toString(36),p:'m',t:'Nova meta mensal',n:10,u:'vezes'});save();render()};
 
-try{const l=JSON.parse(localStorage.getItem(KEY)||'null');if(ok(l)){const m=!(l.v>=5);S=norm(l);if(m)save()}}catch(e){}
+try{const l=JSON.parse(localStorage.getItem(KEY)||'null');if(ok(l)){const m=!(l.v>=6);S=norm(l);if(m)save()}}catch(e){}
 autoShield();render();chronicle();$('sync').textContent='Salvo neste aparelho.';
 (async()=>{try{
  const db=await claude.use('db'),u=await claude.use('user');const id=u&&await u.id();
  if(!db||!id){$('sync').textContent='Salvo neste aparelho.';return}
  ref=db.doc('data/users/'+id+'/heroi');
  const snap=await ref.get();
- if(snap.exists&&ok(snap.data())){S=norm(JSON.parse(JSON.stringify(snap.data())));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}autoShield();render();chronicle();$('sync').textContent='Progresso sincronizado.';if(!(snap.data().v>=5))save()}
+ if(snap.exists&&ok(snap.data())){S=norm(JSON.parse(JSON.stringify(snap.data())));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}autoShield();render();chronicle();$('sync').textContent='Progresso sincronizado.';if(!(snap.data().v>=6))save()}
  else{await push()}
 }catch(e){ref=null;$('sync').textContent='Salvo neste aparelho.'}})();
 setInterval(()=>{const t=today();if(view>t)view=t;if(document.activeElement!==$('note'))render()},60000);
