@@ -33,6 +33,7 @@ Este arquivo guarda o que aprendemos sobre gostos, afinidades, dificuldades e pr
 - Dias úteis: painéis (07:30), Reef/Delafoe/TVMC (08:00), Intak (09:00), monitorar clientes (10:00–11:30), almoço com calma (11:30), pendências (13:30), academia.
 - Todos os dias: acordar no horário, suplemento, 2 L de água, alongamento e silêncio, ar livre, cuidados pessoais, dividir algo com alguém.
 - Dias úteis (opcional, ativado no dia): tempo de qualidade com Caru.
+- Sábados (opcional, ligado quando trabalha): etiqueta embarque 07:10, confronto de pedidos 08:30, subir emissão 08:30.
 - Fim de semana: tempo com Caru, tarefas de casa, leitura, projetos no Claude.
 - Metas semanais: academia 4x, acordar 3x, alongamento e silêncio 5x, dividir algo 3x, tempo com Caru 2x.
 - Metas mensais: 200 páginas, 6 sessões de estudo, 4 horas no Claude.

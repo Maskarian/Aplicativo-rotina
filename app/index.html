@@ -420,7 +420,7 @@ details.more summary{cursor:pointer;color:var(--blue);min-height:44px;display:fl
   <h2 class="sect">Suas missões</h2>
   <div class="ed" id="ed"></div>
   <div class="btns"><button class="btn" id="add">+ Nova missão</button><button class="btn ghost" id="reset">Restaurar padrão</button></div>
-  <p class="note">Em cada missão: horário, atributo, XP, dias, prazo opcional (marcada até o prazo ganha +10 XP; depois dele vale metade e não conta na meta semanal) e se soma em uma meta mensal. “Úteis” aparece de segunda a sexta; “Fim de semana”, sábado e domingo; “Todos”, todo dia. Com “Outros dias: opcional”, a missão fica disponível nos demais dias para você ativar quando quiser. Alterações salvam sozinhas.</p>
+  <p class="note">Em cada missão: horário, atributo, XP, dias, prazo opcional (marcada até o prazo ganha +10 XP; depois dele vale metade e não conta na meta semanal) e se soma em uma meta mensal. “Úteis” aparece de segunda a sexta; “Fim de semana”, sábado e domingo; “Todos”, todo dia. Com “Nenhum dia fixo”, a missão só aparece quando você ativa. As opções de opcional deixam a missão disponível para ligar e desligar no dia (por exemplo, só aos sábados). Alterações salvam sozinhas.</p>
   <h2 class="sect">Metas semanais e mensais</h2>
   <div class="ed" id="ged"></div>
   <div class="btns"><button class="btn" id="addw">+ Meta semanal</button><button class="btn" id="addm">+ Meta mensal</button></div>
@@ -459,6 +459,9 @@ const DEF=[
  {id:'monitor',t:'Monitorar os clientes até 11:30',h:'10:00',a:'emo',xp:20,d:'u'},
  {id:'almoco',t:'Almoço com calma',h:'11:30',a:'ale',xp:10,d:'u'},
  {id:'pend',t:'Pendências e dia a dia',h:'13:30',a:'aut',xp:20,d:'u'},
+ {id:'etiqueta',t:'Etiqueta embarque',h:'07:10',a:'lea',xp:20,d:'n',o:'sab'},
+ {id:'confronto',t:'Confronto de pedidos',h:'08:30',a:'lea',xp:20,d:'n',o:'sab'},
+ {id:'emissao',t:'Subir emissão',h:'08:30',a:'lea',xp:20,d:'n',o:'sab'},
  {id:'silencio',t:'Alongamento e 10 min de silêncio',h:'',a:'emo',xp:15,d:'t'},
  {id:'natureza',t:'Tempo ao ar livre',h:'',a:'nat',xp:10,d:'t'},
  {id:'cuidados',t:'Cuidados pessoais',h:'',a:'ale',xp:15,d:'t'},
@@ -514,7 +517,7 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
 const today=()=>iso(new Date());
 const cp=a=>a.map(x=>({...x}));
-const fresh=()=>({v:7,act:{},tasks:cp(DEF),log:{},bonus:{},notes:{},prot:{},extra:{},mood:{},hard:{},owl:{},goals:cp(GOALS),shop:cp(SHOP),spent:[],qty:{},bought:0});
+const fresh=()=>({v:8,act:{},tasks:cp(DEF),log:{},bonus:{},notes:{},prot:{},extra:{},mood:{},hard:{},owl:{},goals:cp(GOALS),shop:cp(SHOP),spent:[],qty:{},bought:0});
 const norm=o=>{for(const k of ['log','bonus','notes','prot'])if(!o[k]||typeof o[k]!=='object')o[k]={};
  if(!(o.v>=2)){const a=o.tasks.find(t=>t.id==='academia');if(a&&a.d==='t')a.d='u';
   for(const t of DEF)if(t.d==='f'&&!o.tasks.some(x=>x.id===t.id))o.tasks.push({...t});o.v=2}
@@ -530,6 +533,7 @@ const norm=o=>{for(const k of ['log','bonus','notes','prot'])if(!o[k]||typeof o[
   o.v=5}
  if(!(o.v>=6)){const c=o.tasks.find(t=>t.id==='caru');if(c&&!c.o)c.o='1';o.v=6}
  if(!(o.v>=7)){if(!o.tasks.some(t=>t.id==='cuidados'))o.tasks.push({...DEF.find(t=>t.id==='cuidados')});o.v=7}
+ if(!(o.v>=8)){for(const id of ['etiqueta','confronto','emissao'])if(!o.tasks.some(t=>t.id===id))o.tasks.push({...DEF.find(t=>t.id===id)});o.v=8}
  if(!o.act||typeof o.act!=='object')o.act={};
  if(!Array.isArray(o.goals))o.goals=[];if(!Array.isArray(o.shop))o.shop=[];if(!Array.isArray(o.spent))o.spent=[];
  if(!o.qty||typeof o.qty!=='object')o.qty={};if(!o.extra||typeof o.extra!=='object')o.extra={};if(!Array.isArray(o.books))o.books=[];if(!Array.isArray(o.recs))o.recs=[];o.scrolls=+o.scrolls||0;
@@ -537,8 +541,9 @@ const norm=o=>{for(const k of ['log','bonus','notes','prot'])if(!o[k]||typeof o[
  return o};
 let S=fresh(),view=today(),ref=null,saving=false,again=false,timer=null;
 
-const onDay=(t,util)=>t.d==='t'||(t.d==='u'?util:!util);
-function optFor(day){const wd=new Date(day+'T12:00').getDay(),util=wd>0&&wd<6;return S.tasks.filter(t=>t.o&&!onDay(t,util))}
+const onDay=(t,util)=>t.d==='t'||(t.d==='u'?util:t.d==='f'?!util:false);
+const optOk=(o,wd)=>o==='1'||(o==='sab'&&wd===6)||(o==='fds'&&(wd===0||wd===6))||(o==='uteis'&&wd>0&&wd<6);
+function optFor(day){const wd=new Date(day+'T12:00').getDay(),util=wd>0&&wd<6;return S.tasks.filter(t=>t.o&&!onDay(t,util)&&optOk(t.o,wd))}
 function forDay(day,base){const wd=new Date(day+'T12:00').getDay();const util=wd>0&&wd<6,A=(!base&&S.act[day])||{};
  return S.tasks.filter(t=>onDay(t,util)||(t.o&&A[t.id])).sort((a,b)=>(a.h||'99')<(b.h||'99')?-1:(a.h||'99')>(b.h||'99')?1:0)}
 function challenge(day){const l=forDay(day,1);if(!l.length)return null;let h=7;for(const c of day)h=(h*31+c.charCodeAt(0))%1000003;return l[h%l.length].id}
@@ -802,9 +807,9 @@ function renderEdit(){
   <div class="row"><input data-f="h" id="h-${i}" type="time" value="${esc(x.h)}" aria-label="Horário">
   <select data-f="a" id="a-${i}" aria-label="Atributo">${opt(ATTR,x.a)}</select>
   <select data-f="xp" id="x-${i}" aria-label="XP">${opt({10:'10 XP',15:'15 XP',20:'20 XP',25:'25 XP',30:'30 XP',50:'50 XP'},x.xp)}</select>
-  <select data-f="d" id="d-${i}" aria-label="Dias">${opt({t:'Todos',u:'Úteis',f:'Fim de semana'},x.d)}</select>
+  <select data-f="d" id="d-${i}" aria-label="Dias">${opt({t:'Todos',u:'Úteis',f:'Fim de semana',n:'Nenhum dia fixo'},x.d)}</select>
   <input data-f="dl" id="dl-${i}" type="time" value="${esc(x.dl||'')}" aria-label="Prazo para valer (opcional)" title="Prazo: só vale inteiro se marcar até este horário">
-  <select data-f="o" id="o-${i}" aria-label="Nos outros dias">${opt({'':'Outros dias: não aparece','1':'Outros dias: opcional'},x.o||'')}</select>
+  <select data-f="o" id="o-${i}" aria-label="Nos outros dias">${opt({'':'Sem opcional','1':'Opcional nos outros dias','uteis':'Opcional nos dias úteis','sab':'Opcional aos sábados','fds':'Opcional no fim de semana'},x.o||'')}</select>
   <select data-f="q" id="q-${i}" aria-label="Soma em meta mensal">${opt(Object.fromEntries([['','Não soma em meta'],...S.goals.filter(g=>g.p==='m').map(g=>[g.id,'Soma em: '+esc(g.t)])]),x.q||'')}</select></div></div>`).join('');
 }
 
@@ -995,14 +1000,14 @@ $('ged').addEventListener('click',e=>{const b=e.target.closest('[data-gdel]');if
 $('addw').onclick=()=>{S.goals.push({id:'g'+Date.now().toString(36),p:'w',t:'Nova meta semanal',n:3,task:(S.tasks[0]||{}).id});save();render()};
 $('addm').onclick=()=>{S.goals.push({id:'g'+Date.now().toString(36),p:'m',t:'Nova meta mensal',n:10,u:'vezes'});save();render()};
 
-try{const l=JSON.parse(localStorage.getItem(KEY)||'null');if(ok(l)){const m=!(l.v>=7);S=norm(l);if(m)save()}}catch(e){}
+try{const l=JSON.parse(localStorage.getItem(KEY)||'null');if(ok(l)){const m=!(l.v>=8);S=norm(l);if(m)save()}}catch(e){}
 autoShield();render();chronicle();$('sync').textContent='Salvo neste aparelho.';
 (async()=>{try{
  const db=await claude.use('db'),u=await claude.use('user');const id=u&&await u.id();
  if(!db||!id){$('sync').textContent='Salvo neste aparelho.';return}
  ref=db.doc('data/users/'+id+'/heroi');
  const snap=await ref.get();
- if(snap.exists&&ok(snap.data())){S=norm(JSON.parse(JSON.stringify(snap.data())));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}autoShield();render();chronicle();$('sync').textContent='Progresso sincronizado.';if(!(snap.data().v>=7))save()}
+ if(snap.exists&&ok(snap.data())){S=norm(JSON.parse(JSON.stringify(snap.data())));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}autoShield();render();chronicle();$('sync').textContent='Progresso sincronizado.';if(!(snap.data().v>=8))save()}
  else{await push()}
 }catch(e){ref=null;$('sync').textContent='Salvo neste aparelho.'}})();
 setInterval(()=>{const t=today();if(view>t)view=t;if(document.activeElement!==$('note'))render()},60000);
